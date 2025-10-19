@@ -13,8 +13,9 @@ As of 2023, Gazer is supported, but not warrantied by Google.  Issues and featur
 ## Installation
 
 You can install this gem by simply typing:
-
-    $ gem install gazer
+```
+    gem install gazer
+```
 
 Alternately you can follow the Development setup below, typing `bundle exec rake install` to install it
 locally
@@ -22,8 +23,9 @@ locally
 ## Usage
 
 Display help information...
-
-    $ gzr help
+```
+    gzr help
+```
 
 ### Storing Credentials
 Store login information by creating the file `~/.netrc` in your home directory with the api3 credentials
@@ -45,7 +47,7 @@ installations may also use port 443.
 If your Looker instance is GCP-hosted (*.cloud.looker.com), you must specify `--port 443`, eg:
 
 ```
-$ gzr user me --host mycompany.cloud.looker.com --port 443
+gzr user me --host mycompany.cloud.looker.com --port 443
 ```
 
 ### Options that apply to many commands
@@ -58,7 +60,7 @@ with all commands. In order to use the `--su` option the user must provide admin
 For example...
 
 ```
-$ gzr user me --su 1237 --host foo.bar.mycompany.com
+gzr user me --su 1237 --host foo.bar.mycompany.com
 +----+----------+---------+---------------------+
 |  id|first_name|last_name|email                |
 +----+----------+---------+---------------------+
@@ -85,7 +87,7 @@ The command `gzr user help` will show details about subcommands of the user comm
 Display information about the current user with the command `gzr user me`.
 
 ```
-$ gzr user me --host foo.bar.mycompany.com
+gzr user me --host foo.bar.mycompany.com
 +----+----------+---------+--------------------+
 |  id|first_name|last_name|email               |
 +----+----------+---------+--------------------+
@@ -98,7 +100,7 @@ $ gzr user me --host foo.bar.mycompany.com
 Display information about all users with the command `gzr user ls`.
 
 ```
-$ gzr user ls --host foo.bar.mycompany.com
+gzr user ls --host foo.bar.mycompany.com
 +----+----------+---------+---------------------+
 |  id|first_name|last_name|email                |
 +----+----------+---------+---------------------+
@@ -147,7 +149,7 @@ The command `gzr group member_group GROUP_ID` will list the groups that have bee
 as members of the given group id.
 
 ```
-$ gzr  group member_group 24  --host foo.bar.mycompany.com
+gzr  group member_group 24  --host foo.bar.mycompany.com
 +--+-----------+----------+---------------------+------------------+-----------------+
 |id|name       |user_count|contains_current_user|externally_managed|external_group_id|
 +--+-----------+----------+---------------------+------------------+-----------------+
@@ -161,7 +163,7 @@ The command `gzr group member_users GROUP_ID` will list the users that have been
 as members of the given group id.
 
 ```
-$ gzr  group member_users 39  --host foo.bar.mycompany.com
+gzr  group member_users 39  --host foo.bar.mycompany.com
 +----+---------------------+---------+----------+-----------------+-------------+
 |  id|email                |last_name|first_name|personal_space_id|home_space_id|
 +----+---------------------+---------+----------+-----------------+-------------+
@@ -180,7 +182,7 @@ The command `gzr space ls` will list the contents of a space, including subspace
 Without any arguments, the command will list the contents of the user's "home" space.
 
 ```
-$ gzr space ls --host foo.bar.mycompany.com
+gzr space ls --host foo.bar.mycompany.com
 +---------+---+------+---------+----------------------------+--------------+--------------------------------+
 |parent_id|id |  name|looks(id)|looks(title)                |dashboards(id)|dashboards(title)               |
 +---------+---+------+---------+----------------------------+--------------+--------------------------------+
@@ -199,7 +201,7 @@ $ gzr space ls --host foo.bar.mycompany.com
 With the argument "~" the command will list the content of the calling user's "personal" space.
 
 ```
-$ gzr space ls "~" --host foo.bar.mycompany.com
+gzr space ls "~" --host foo.bar.mycompany.com
 +---------+----+----------+---------+-----------------+--------------+-------------------------------------+
 |parent_id|id  |      name|looks(id)|looks(title)     |dashboards(id)|dashboards(title)                    |
 +---------+----+----------+---------+-----------------+--------------+-------------------------------------+
@@ -215,25 +217,25 @@ $ gzr space ls "~" --host foo.bar.mycompany.com
 With a simple numeric argument the command will list the content of the space with the given space id.
 
 ```
-$ gzr space ls 103 --host foo.bar.mycompany.com
+gzr space ls 103 --host foo.bar.mycompany.com
 ```
 
 With a tilde plus a simple numeric argument the command will list the content of the personal space
 of the given user id.
 
 ```
-$ gzr space ls "~1237" --host foo.bar.mycompany.com
+gzr space ls "~1237" --host foo.bar.mycompany.com
 ```
 
 The user can be identified by name as well.
 
 ```
-$ gzr space ls "~Susan Gibson" --host foo.bar.mycompany.com
+gzr space ls "~Susan Gibson" --host foo.bar.mycompany.com
 ```
 Finally, the space can be searched by name.
 
 ```
-$ gzr space ls "Marketing" --host foo.bar.mycompany.com
+gzr space ls "Marketing" --host foo.bar.mycompany.com
 ```
 
 #### space tree
@@ -241,7 +243,7 @@ $ gzr space ls "Marketing" --host foo.bar.mycompany.com
 The command `gzr space tree` will display the child spaces, dashboards, and looks in a tree format.
 
 ```
-$ gzr space tree "~" --host foo.bar.mycompany.com
+gzr space tree "~" --host foo.bar.mycompany.com
 John Smith
 ├── Trace Data
 │   ├── (l) All-Time Visits
@@ -260,7 +262,7 @@ The same arguments are accepted as the `space ls` command.
 The `space cat` command is used to output the json that describes the space.
 
 ```
-$ gzr space cat 758 --host foo.bar.mycompany.com
+gzr space cat 758 --host foo.bar.mycompany.com
 {
   "id": 758,
   "creator_id": 1237,
@@ -313,7 +315,7 @@ Looks and Dashboards will be located in the space directories in files named lik
 `Look_{LOOK_ID}_{LOOK_TITLE}.json` and `Dashboard_{DASHBOARD_ID}_{DASHBOARD_TITLE}.json`.
 
 ```
-$ gzr space export 758 --host foo.bar.mycompany.com --dir .
+gzr space export 758 --host foo.bar.mycompany.com --dir .
 ```
 
 One interesting consequence of exporting a space into a directory tree is that you can then place its
@@ -323,14 +325,14 @@ tracked over time, and older versions of content can be restored if desired.
 Alternately, the space can be exported into a `tar` style archive file with the switch `--tar FILENAME`.
 
 ```
-$ gzr space export 758 --host foo.bar.mycompany.com --tar export.tar
+gzr space export 758 --host foo.bar.mycompany.com --tar export.tar
 ```
 
 That tar file can also be automatically compressed with `gzip` compression by using the switch
 `--tgz FILENAME`.
 
 ```
-$ gzr space export 758 --host foo.bar.mycompany.com --tgz export.tar.gz
+gzr space export 758 --host foo.bar.mycompany.com --tgz export.tar.gz
 ```
 
 #### space rm
@@ -340,7 +342,7 @@ this command will refuse to perform the delete. By adding the `--force` switch t
 will also delete the subspaces, looks, and dashboards contained in the space.
 
 ```
-$ gzr space rm 758 --host foo.bar.mycompany.com --force
+gzr space rm 758 --host foo.bar.mycompany.com --force
 ```
 
 #### space create
@@ -348,7 +350,7 @@ $ gzr space rm 758 --host foo.bar.mycompany.com --force
 The `space create NAME PARENT_SPACE_ID` command is used to create a new subspace.
 
 ```
-$ gzr space create "My New Space" 758 --host foo.bar.mycompany.com
+gzr space create "My New Space" 758 --host foo.bar.mycompany.com
 ```
 
 ### Look Information
@@ -360,7 +362,7 @@ The command `gzr look help` will show details about subcommands of the look comm
 The `look cat` command is used to output the json that describes the look.
 
 ```
-$ gzr look cat 758 --host foo.bar.mycompany.com
+gzr look cat 758 --host foo.bar.mycompany.com
 JSON data for look
 ```
 
@@ -372,7 +374,7 @@ save to a file. The file will be named `Look_{LOOK_ID}_{LOOK_TITLE}.json`.
 The `look rm LOOK_ID` command is used to delete a look.
 
 ```
-$ gzr look rm 758 --host foo.bar.mycompany.com
+gzr look rm 758 --host foo.bar.mycompany.com
 ```
 
 #### look import
@@ -384,7 +386,7 @@ Gazer will attempt to update an existing look of the same name, rather than crea
 this way the look id, share URLs, schedules, permissions, etc. will be preserved.
 
 ```
-$ gzr look import Path/To/Look_123_My\ Look.json 123 --host foo.bar.mycompany.com --force
+gzr look import Path/To/Look_123_My\ Look.json 123 --host foo.bar.mycompany.com --force
 ```
 
 ### Dashboard Information
@@ -396,7 +398,7 @@ The command `gzr dashboard help` will show details about subcommands of the dash
 The `dashboard cat` command is used to output the json that describes the dashboard.
 
 ```
-$ gzr dashboard cat 192 --host foo.bar.mycompany.com
+gzr dashboard cat 192 --host foo.bar.mycompany.com
 JSON data for dashboard
 ```
 
@@ -409,7 +411,7 @@ text tiles, replacing model or explore names, or updating filter expressions. Th
 accepts a fully-qualified path to a JSON file describing the transformations to apply.
 
 ```
-$ gzr dashboard cat 192 --host foo.bar.mycompany.com --transform path/to/transforms.json
+gzr dashboard cat 192 --host foo.bar.mycompany.com --transform path/to/transforms.json
 JSON data for dashboard modified by any transformations expressed in the transform file
 ```
 
@@ -484,7 +486,7 @@ which makes it impossible to synchronize these elements in the future.
 The `dashboard rm DASHBOARD_ID` command is used to delete a dashboard.
 
 ```
-$ gzr dashboard rm 192 --host foo.bar.mycompany.com
+gzr dashboard rm 192 --host foo.bar.mycompany.com
 ```
 
 #### dashboard import
@@ -498,7 +500,7 @@ rather than create a new dashboard or look. In this way the id, share URLs,
 schedules, permissions, etc. will be preserved.
 
 ```
-$ gzr dashboard import Path/To/Dashboard_123_My\ Dash.json 123 --host foo.bar.mycompany.com --force
+gzr dashboard import Path/To/Dashboard_123_My\ Dash.json 123 --host foo.bar.mycompany.com --force
 ```
 
 ### Connection Information
@@ -510,7 +512,7 @@ The command `gzr connection help` will show details about subcommands of the con
 The command `gzr connection ls` will list the connections that exist in the Looker instance.
 
 ```
-$ gzr connection ls --host foo.bar.mycompany.com
+gzr connection ls --host foo.bar.mycompany.com
 +-------------------------+---------------------+-----------------+----+--------------------------+-----------+
 |name                     |dialect.name         |host             |port|database                  |schema     |
 +-------------------------+---------------------+-----------------+----+--------------------------+-----------+
@@ -526,7 +528,7 @@ $ gzr connection ls --host foo.bar.mycompany.com
 The command `gzr connection dialect` will list the dialects that have been defined in the Looker instance.
 
 ```
-$ gzr connection dialect --host foo.bar.mycompany.com
+gzr connection dialect --host foo.bar.mycompany.com
 +---------------------+----------------------------------+
 |name                 |label                             |
 +---------------------+----------------------------------+
@@ -585,7 +587,7 @@ The command `gzr model help` will show details about subcommands of the model co
 The command `gzr model ls` will list the models that exist in the Looker instance.
 
 ```
-$ gzr model ls --host foo.bar.mycompany.com
+gzr model ls --host foo.bar.mycompany.com
 +---------------------------------------------+---------------------------------------------+-------------------------+
 |name                                         |label                                        |project_name             |
 +---------------------------------------------+---------------------------------------------+-------------------------+
